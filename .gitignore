@@ -1,0 +1,16 @@
+# Dados de cliente — nunca versionar.
+# A estrutura de pastas fica; o conteúdo não.
+clientes/*/*/entrada/*
+clientes/*/*/saida/*
+!clientes/*/*/entrada/.gitkeep
+!clientes/*/*/saida/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Excel / sistema
+~$*
+.DS_Store
