@@ -37,6 +37,16 @@ Pasta do processo: `clientes/unar/integracao-bancaria/`
 
 ## Passos
 
+### 0. Garantir que o ambiente existe
+
+`.venv/` não vem no git. Numa máquina recém-clonada os scripts não rodam.
+Antes do primeiro comando, verifique e, se faltar, prepare — sem incomodar o
+contador com isso:
+
+```bash
+[ -x .venv/bin/python ] || ./instalar.sh
+```
+
 ### 1. Rodar o pipeline
 
 Liste o que há em `entrada/`. **Costuma ter mais de um extrato** — a Unar tem

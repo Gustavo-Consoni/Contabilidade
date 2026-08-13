@@ -67,6 +67,17 @@ ativo que cresce e o histórico dele vale mais que o risco.
 > Se um dia precisar ser público, os arquivos de `referencia/` têm de sair
 > **antes do primeiro commit** — ou o histórico precisa ser reescrito.
 
+## Preparar a máquina
+
+`.venv/` não é versionado. Depois de clonar, uma vez:
+
+```bash
+./instalar.sh
+```
+
+Cria o ambiente Python e instala o `requirements.txt`. É seguro rodar de novo.
+A skill checa isso sozinha antes de qualquer comando.
+
 ## Estado atual
 
 v1 em construção: `/unar-integracao-bancaria`.
