@@ -1,6 +1,6 @@
 """Contas contabeis dos bancos da Unar.
 
-Fonte: referencia/BANCOS.xlsx, aba Planilha1 — duas colunas, sem cabecalho:
+Fonte: clientes/unar/referencia/BANCOS.xlsx, aba Planilha1 — duas colunas, sem cabecalho:
 conta contabil e descricao da conta bancaria.
 
 A conta credito de todo lancamento e a conta do banco de onde saiu o dinheiro.

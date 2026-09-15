@@ -15,7 +15,8 @@ processo fica no `SKILL.md` dele.
 
 Contas que aparecem nos processos:
 
-Fonte: `integracao-bancaria/referencia/BANCOS.xlsx`, aba `Planilha1`. A conta contábil de cada uma é a **conta
+Fonte: `referencia/BANCOS.xlsx` (nível da empresa — os dois processos usam),
+aba `Planilha1`. A conta contábil de cada uma é a **conta
 crédito** dos lançamentos daquele extrato.
 
 | Conta contábil | Banco | Testado |

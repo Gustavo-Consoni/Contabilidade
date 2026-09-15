@@ -1,6 +1,6 @@
 ---
 name: unar-integracao-bancaria
-description: Processa os extratos bancários da Unar (Itaú, Caixa Econômica, Santander) e gera o arquivo .txt de importação para o sistema contábil. Use quando o contador pedir a integração bancária, a conciliação, a importação de lançamentos ou o fechamento bancário da Unar.
+description: Processa os extratos bancários da Unar (Itaú, Caixa Econômica, Santander) e gera o arquivo .txt de importação para o sistema contábil. Use quando o contador pedir a integração bancária, a importação de lançamentos ou o arquivo de importação da Unar. Para conferir saldo do banco contra o razão, a skill é unar-conciliacao-bancaria.
 ---
 
 # Unar — Integração bancária
@@ -44,8 +44,12 @@ Antes do primeiro comando, verifique e, se faltar, prepare — sem incomodar o
 contador com isso:
 
 ```bash
-[ -x .venv/bin/python ] || ./instalar.sh
+.venv/bin/python -c "import pandas, openpyxl, pdfplumber" 2>/dev/null || ./instalar.sh
 ```
+
+Verifica as **bibliotecas**, não só a pasta: quando o `requirements.txt` ganha
+uma dependência nova, uma `.venv` antiga continua existindo mas fica incompleta.
+Foi o que aconteceu com o `pdfplumber`, que entrou junto com a conciliação.
 
 ### 1. Rodar o pipeline
 
@@ -85,7 +89,7 @@ fechada, as execuções daquele período podem ser apagadas — é tudo regener�
 partir do extrato em `entrada/`.
 
 **A conta crédito** é deduzida do número da conta no nome do arquivo, conferido
-contra a lista de `referencia/BANCOS.xlsx`. Se der ambiguidade ou não achar, ele para e
+contra a lista de `clientes/unar/referencia/BANCOS.xlsx`. Se der ambiguidade ou não achar, ele para e
 pede `--conta 1.1.1.002.00004`. A Unar tem duas contas no Itaú, duas no
 Santander e duas na Caixa, então o banco sozinho não identifica nada — só o
 número da conta identifica.

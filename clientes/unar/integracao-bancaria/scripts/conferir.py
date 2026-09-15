@@ -35,8 +35,10 @@ GABARITO = PROCESSO / "referencia" / "modelo-saida.txt"
 DEPARA = PROCESSO / "referencia" / "de-para.xlsx"
 CONTA_ITAU = "1.1.1.002.00004"  # BANCO ITAU C/C 08068-4, o extrato do gabarito
 
-# O gabarito e de 07/2026, montado a mao antes da regra do complemento de
-# historico existir. O campo 34 diverge dele de proposito — nao e regressao.
+# O campo 34 diverge do gabarito de proposito, por dois motivos — nao e regressao:
+# - o gabarito e de 07/2026, montado a mao antes da regra do complemento existir;
+# - o gabarito tem acento (DEVOLUÇÃO) e a saida nao tem mais (DEVOLUCAO), porque
+#   o sistema contabil nao le acento de jeito nenhum. Ver config.REMOVER_ACENTOS_DA_SAIDA.
 CAMPOS_ESPERADOS_DIVERGENTES = {33}
 
 NOMES = {

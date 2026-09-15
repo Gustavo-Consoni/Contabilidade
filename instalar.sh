@@ -41,10 +41,14 @@ fi
 .venv/bin/python - <<'FIM'
 import openpyxl
 import pandas
-print(f"  pandas   {pandas.__version__}")
-print(f"  openpyxl {openpyxl.__version__}")
+import pdfplumber
+print(f"  pandas     {pandas.__version__}")
+print(f"  openpyxl   {openpyxl.__version__}")
+print(f"  pdfplumber {pdfplumber.__version__}")
 FIM
 
 echo
 echo "Pronto. O projeto está preparado."
-echo "No Claude Code, use /unar-integracao-bancaria para rodar a integração."
+echo "No Claude Code:"
+echo "    /unar-integracao-bancaria    extrato -> arquivo de importação"
+echo "    /unar-conciliacao-bancaria   extrato x razão, saldo de cada dia"

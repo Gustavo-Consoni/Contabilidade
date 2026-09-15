@@ -80,7 +80,14 @@ A skill checa isso sozinha antes de qualquer comando.
 
 ## Estado atual
 
-v1 em construção: `/unar-integracao-bancaria`.
+Dois processos da Unar, ambos em teste com o contador:
 
-O processo parte sempre dos arquivos que estiverem em `entrada/` — o contador
-coloca o extrato lá antes de rodar.
+- `/unar-integracao-bancaria` — extrato N-800 (Excel) → `.txt` de importação.
+  Testado de ponta a ponta no Itaú 08068-4, 07/2026.
+- `/unar-conciliacao-bancaria` — extrato do banco × razão contábil (ambos PDF),
+  saldo final de cada dia. Validado no par Santander 363-8 + 718-2, 06/2026:
+  20 de 21 dias fecham.
+
+Os dois partem sempre dos arquivos que estiverem na `entrada/` de cada processo.
+O `BANCOS.xlsx` (contas bancárias) é da empresa e fica em
+`clientes/unar/referencia/`, compartilhado pelos dois.

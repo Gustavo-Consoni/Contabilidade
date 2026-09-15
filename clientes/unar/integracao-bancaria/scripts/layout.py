@@ -6,6 +6,8 @@ planilha do contador sao marcadores de vazio e saem em branco.
 
 from __future__ import annotations
 
+import unicodedata
+
 import pandas as pd
 
 import config
@@ -22,8 +24,20 @@ COMPLEMENTO_COM_DOCUMENTO = (
 COMPLEMENTO_SEM_DOCUMENTO = ("Descrição Historico", "Identificação", "Descrição")
 
 
+def _sem_acento(texto: str) -> str:
+    """CAFÉ -> CAFE, mantendo o resto igual.
+
+    O 'ç' vira 'c', 'ã' vira 'a'. Nao mexe em pontuacao nem em numero.
+    """
+    decomposto = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in decomposto if not unicodedata.combining(c))
+
+
 def _texto(valor) -> str:
-    return "" if pd.isna(valor) else str(valor).strip()
+    if pd.isna(valor):
+        return ""
+    texto = str(valor).strip()
+    return _sem_acento(texto) if config.REMOVER_ACENTOS_DA_SAIDA else texto
 
 
 def _valor(numero) -> str:
@@ -100,5 +114,19 @@ def gravar(campos: pd.DataFrame, caminho: str) -> None:
     if campos.shape[1] != TOTAL_CAMPOS:
         raise ValueError(f"esperado {TOTAL_CAMPOS} campos, veio {campos.shape[1]}")
     conteudo = "".join("|".join(linha) + "\r\n" for linha in campos.astype(str).values)
-    with open(caminho, "w", encoding="utf-8", newline="") as arquivo:
-        arquivo.write(conteudo)
+
+    # Windows-1252, nao UTF-8: ver config.ENCODING_SAIDA. Se algum caractere nao
+    # couber, avisa qual — melhor parar do que gravar '?' no meio do historico.
+    try:
+        dados = conteudo.encode(config.ENCODING_SAIDA)
+    except UnicodeEncodeError as erro:
+        ruim = conteudo[erro.start : erro.end]
+        linha = conteudo[: erro.start].count("\n") + 1
+        raise ValueError(
+            f"linha {linha}: o caractere {ruim!r} não existe em "
+            f"{config.ENCODING_SAIDA}. Corrija o texto na origem ou troque "
+            f"config.ENCODING_SAIDA."
+        ) from erro
+
+    with open(caminho, "wb") as arquivo:
+        arquivo.write(dados)

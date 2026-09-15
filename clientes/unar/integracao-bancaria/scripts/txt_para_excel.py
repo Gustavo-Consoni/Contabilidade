@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import config
+
 # Nomes vindos da aba BASE IMPORTAÇÃO do processo-manual.xlsx.
 CAMPOS = [
     "Nome Abreviado", "Código Sequencial", "Dt Lançamento contábil", "Conta Debito",
@@ -30,7 +32,7 @@ def converter(origem: Path, destino: Path | None = None, cabecalho: bool = True)
     destino = destino or origem.with_suffix(".xlsx")
     linhas = [
         linha.split("|")
-        for linha in origem.read_text(encoding="utf-8").splitlines()
+        for linha in origem.read_text(encoding=config.ENCODING_SAIDA).splitlines()
         if linha
     ]
     larguras = {len(linha) for linha in linhas}

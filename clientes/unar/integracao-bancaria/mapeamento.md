@@ -35,7 +35,7 @@ colunas `seq | Data | Documento | Identificação | Descrição | Crédito | Dé
 | 2 | B | Código Sequencial | 1, 2, 3… renumerado após o filtro |
 | 3 | C | Dt Lançamento contábil | extrato `Data`, formato `dd/mm/aaaa` |
 | 4 | D | Conta Debito | de-para `Cta Contábil` |
-| 5 | E | Conta Credito | a conta contábil do banco de onde saiu o dinheiro — ver `referencia/BANCOS.xlsx` |
+| 5 | E | Conta Credito | a conta contábil do banco de onde saiu o dinheiro — ver `../referencia/BANCOS.xlsx` |
 | 6 | F | Num Lote | vazio |
 | 7 | G | Valor | extrato `Débito`, decimal com **vírgula**, 2 casas |
 | 8–10 | H–J | Histor1–3 | vazio |
@@ -59,11 +59,35 @@ colunas `seq | Data | Documento | Identificação | Descrição | Crédito | Dé
 | 42 | AP | campo novo9 | constante `N` |
 | 43 | AQ | campo novo10 | vazio |
 
-Arquivo: UTF-8, quebra de linha CRLF, **sem cabeçalho**.
+Arquivo: **ASCII puro, sem acento**, quebra de linha CRLF, **sem cabeçalho**.
+
+### Por que sem acento
+
+Em 13/08/2026, testando a importação de verdade:
+
+1. Gravando em **UTF-8**, `DEVOLUÇÃO` chegava ao sistema como `DEVOLUÃ‡ÃƒO` —
+   assinatura clássica de UTF-8 lido como codificação de byte único.
+2. Regravamos em **Windows-1252**, byte único. O sistema **continuou lendo
+   errado**. Ou seja: ele não lê UTF-8 nem cp1252/latin-1, e não sabemos o que lê.
+3. Em vez de continuar adivinhando, a saída deixou de ter acento.
+
+Sem acento o arquivo é ASCII puro, e **ASCII é idêntico em toda codificação de
+byte único** — o problema deixa de existir em vez de ser contornado.
+
+O próprio contador já escrevia sem acento em várias linhas do gabarito de julho
+(`PERIODO AQUISITIVO`), então isso não destoa do que ele fazia à mão.
+
+Controlado por `config.REMOVER_ACENTOS_DA_SAIDA`. A remoção acontece em
+`layout._texto`, que é por onde passam todos os campos de texto — nenhum acento
+escapa por outro caminho.
+
+> **O `referencia/modelo-saida.txt` está em UTF-8 e com acento.** Ele é gabarito
+> do **conteúdo**, não do formato do arquivo. Foi o que me levou ao erro
+> original: tratei os dois como a mesma coisa.
 
 ### A conta crédito
 
-Sai de `referencia/BANCOS.xlsx`, aba `Planilha1` — seis contas, e o banco sozinho não
+Sai de `clientes/unar/referencia/BANCOS.xlsx`, aba `Planilha1` — seis contas, e o banco sozinho não
 identifica nenhuma:
 
 | Conta contábil | Banco |
